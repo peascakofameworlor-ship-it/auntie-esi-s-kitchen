@@ -1,0 +1,265 @@
+/* LIGHT MODE */
+:root {
+    --main: #2B1D14;
+    --accent: #B83A1B;
+    --bg: #FFF7EC;
+    --soft: #6B5A4E;
+    --gold: #F2B134;
+    --green: #1F5C3F;
+
+    /* Theme assignments */
+    --page: var(--bg);
+    --surface: var(--soft);
+    --text: var(--main);
+    --grey: var(--soft);
+    --coral: var(--accent);
+}
+
+/* DARK MODE */
+body.dark {
+    --page: var(--main);
+    --surface: var(--soft);
+    --text: var(--bg);
+    --grey: var(--bg);
+    --coral: var(--gold);
+}
+
+*{
+  box-sizing: border-box;  
+}
+
+body {
+    margin: 0;
+    font-family: "Nunito", sans-serif;
+    color: var(--text);
+    background: var(--soft);
+    line-height: 1.6;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+body.dark .hero {
+    background: #2B1D14;
+    
+}
+body.dark .visit, body.dark .menu{
+    background: #6B5A4E;
+}
+body.dark .eyebrow,
+body.dark .btn-outline,
+body.dark .logo span{
+    color: #F25C54;
+}
+body.dark .btn-outline{
+    border-color: #F25C54;
+}
+
+h1,h2,h3,.logo{
+    font-family: "Baloo 2", sans-serif;
+    line-height:1.2;
+}
+
+/*site-header*/
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: var(--surface);
+    color: var(--bg);
+}
+
+.logo {
+    margin-right: auto;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--bg);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+nav a {
+    margin-left: 28px;
+    color: var(--bg);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 600;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+}
+
+.btn-whatsapp {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--bg);
+
+}
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+   
+    gap: 40px;
+    
+    background: var(--page);
+    color: var(--text);
+}
+.eyebrow{
+    color: var(--accent);
+    margin-left: -12px;
+}
+
+.hero-photo{
+    width: 320px;
+    border-radius: 30%;
+    margin: 12px 28px;
+}
+.hero-text {
+margin-left: 28px;
+}
+.hero-text h1{
+    text-align: center;
+
+}
+.hero-button{
+    margin: 64px;
+}
+.facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+    background: var(--surface);
+    color: var(--bg);
+}
+.facts h2,p{
+    margin-left: 28px;
+}
+.fact li{
+    padding: 8px 18px ;
+    border-radius: 20px;
+    background: var(--gold);
+    font-weight: 600;
+   
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    background: var(--page);
+    padding:24px;
+}
+
+.dish {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    background: var(--gold);
+    color: var(--bg);
+    border-left: 6px solid var(--surface);
+    border-right: 6px solid var(--surface);
+    border-radius: 12px;
+}
+
+.dish .price {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 18px;
+    white-space: nowrap;
+}
+
+.visit {
+    display: block;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    background: var(--white);
+    color: var(--text);
+    padding: 28px;
+}
+
+/* Footer */
+.site-footer {
+    background: var(--main);
+    padding: 24px 8%;
+    text-align: center;
+    color: var(--bg);
+}
+
+/* Phone */
+@media (max-width: 700px){
+    .site-header{
+        flex-wrap: wrap;
+    }
+    .menu-button{
+        display: block;
+    }
+
+    nav {
+        display: none;
+        order: 1;
+        width: 100%;
+        margin-top: 12px;
+    }
+
+    nav.open {
+        display: block;
+    }
+
+    nav a{
+        display: block;
+        margin: 0 12px;
+        padding: 12px 0;
+        border-top: 1px solid rgba(128, 128, 128, 0.3);
+    }
+
+    .hero{
+        flex-direction: column-reverse;
+        
+        text-align: center;
+    }
+
+    .hero h1{
+        font-size: 40px;
+        padding: 0 12px;
+    }
+    .hero p{
+        padding: 0 12px;
+    }
+    .buttons {
+        justify-content: center;
+    }
+    .hero-photo{
+        width: 300px;
+    }
+
+    .menu{
+        grid-template-columns: 1fr;
+    }
+
+    .btn-whatsapp {
+        border-color:var(--green);
+        background: var(--green);
+    }
+}
