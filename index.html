@@ -17,8 +17,9 @@
         <a href="#" class="logo">Auntie Esi's Kitchen<span>.</span></a>
         <nav id = "site-nav">
             <a href="#facts">Our story</a>
-            <a href="#menu">Food</a>
+            <a href="#dishes">Dishes</a>
             <a href="#visit">Visit us</a>
+            
         </nav>
         
         <button id = "menu-button"class= "header-button menu-button" hidden>menu</button>
@@ -26,9 +27,9 @@
     </header>
 
     <main>
-        <section class="hero">
-
-    <div class="hero-text">
+        
+        <section class="hero"> 
+           <div class="hero-text">
 
         <p class="eyebrow"> <span id = "greeting"> Hello, I'm </span></p>
         <p>Welcome to Auntie Esi's kitchen,</p>
@@ -40,7 +41,7 @@
         </p>
 
         <div class="hero-button">
-            <a href="#menu" class="btn">See my Menu</a>
+            <a href="#dishes" class="btn">See my Menu</a>
             <a href="#visit" class="btn btn-outline">Visit us</a>
             
         </div>
@@ -54,107 +55,26 @@
 </section>
  <hr>
 
-        <section id="menu" class="menu">
-            <h2>Our menu</h2>
-            <article class="dish">
-                <div>
-                    <h3>Fufu with light soup</h3>
-                   <p>With goat meat</p>
-                </div>
-                <p class="price">GH¢ 60.00 </p>
-            </article>
+<section id="dishes" class="dishes"> 
+    <h2>Our menu</h2>
+    
 
-                <article class="dish">
-                <div>
-                    <h3>Fufu with palm nut soup</h3>
-                   <p>With fish</p>
-                </div>
-                <p class="price">GH¢ 55.00 </p>
-            </article>
 
-            <article class="dish">
-                <div>
-                    <h3>Banku with okro stew</h3>
-                   <p>With fish</p>
-                </div>
-                <p class="price">GH¢ 45.00 </p>
-            </article>
+<!-- Filter buttons -->
+    <div class="filters">
+    <button class="filter active" data-category="all">All</button>
+    <button class="filter" data-category="local">Local Dishes</button>
+    <button class="filter" data-category="rice dishes">Rice Dishes</button>
+    <button class="filter" data-category="drinks">Drinks</button>
+</div>
 
-            <article class="dish">
-                <div>
-                    <h3>Fufu with Tilapia</h3>
-                   <p>With pepper</p>
-                </div>
-                <p class="price">GH¢ 85.00 </p>
-            </article>
+<!-- JavaScript displays all dish cards inside this container -->
+<div id="dish-list" class="dish-list"></div>
+ <a href="https://wa.me/0541365464/?text=Hello, Auntie Esi. Please I want to order for; " class = "btn btn-whatsapp">Order on WhatsApp</a>
 
-            <article class="dish">
-                <div>
-                    <h3>Jollof rice</h3>
-                   <p>With chicken</p>
-                </div>
-                <p class="price">GH¢ 55.00 </p>
-            </article>
+</section>
 
-            <article class="dish">
-                <div>
-                    <h3>Waakye special</h3>
-                   <p></p>
-                </div>
-                <p class="price">GH¢ 40.00 </p>
-            </article>
 
-            <article class="dish">
-                <div>
-                    <h3>Fried rice</h3>
-                   <p>With chicken</p>
-                </div>
-                <p class="price">GH¢ 55.00 </p>
-            </article>
-
-            <article class="dish">
-                <div>
-                    <h3>Plain rice</h3>
-                   <p>With kontomire stew</p>
-                </div>
-                <p class="price">GH¢ 40.00 </p>
-            </article>
-
-            <article class="dish">
-                <div>
-                    <h3>Sobolo</h3>
-                   <p>With meat pie</p>
-                </div>
-                <p class="price">GH¢ 20.00 </p>
-            </article>
-
-            <article class="dish">
-                <div>
-                    <h3>Asaana</h3>
-                   <p></p>
-                </div>
-                <p class="price">GH¢ 10.00 </p>
-            </article>
-
-            <article class="dish">
-                <div>
-                    <h3>Lamugin</h3>
-                   <p></p>
-                </div>
-                <p class="price">GH¢ 10.00 </p>
-            </article>
-
-            <article class="dish">
-                <div>
-                    <h3>Bottled water</h3>
-                   <p></p>
-                </div>
-                <p class="price">GH¢ 5.00 </p>
-            </article>
-
-            <div>
-                <a href="https://wa.me/0541365464?text=Hello, Auntie Esi. Please I want to order for; " class = "btn btn-whatsapp">Order on WhatsApp</a>
-        </div>
         </section>
         <hr>
         
@@ -179,6 +99,7 @@
             <article class="Hours">
                 <div>
                     <h3>Working Hours</h3>
+                    <span id="open-badge"></span>
                     <p> Monday to Saturday, 7:00 am to 9:00 pm</p>
                     <p>Sunday, 12:00 noon to 8:00 pm</p>
                 </div>

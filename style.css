@@ -6,6 +6,7 @@
     --soft: #6B5A4E;
     --gold: #F2B134;
     --green: #1F5C3F;
+    
 
     /* Theme assignments */
     --page: var(--bg);
@@ -42,6 +43,9 @@ body.dark .hero {
 }
 body.dark .visit, body.dark .menu{
     background: #6B5A4E;
+}
+body.dark .filter{
+    color: var(--bg);
 }
 body.dark .eyebrow,
 body.dark .btn-outline,
@@ -99,6 +103,13 @@ nav a {
     font-size: 16px;
     cursor: pointer;
 }
+.header-button.theme-button{
+    display: flex;
+    justify-content: space-between;
+    margin: 10px;
+    border-radius: 10px;
+    font-weight: 600;
+}
 
 .btn-outline {
     background: transparent;
@@ -107,9 +118,15 @@ nav a {
 }
 
 .btn-whatsapp {
+    display: block;
+    justify-content: center;
+    margin: 20px auto;
+    text-align: center;
     background: var(--green);
     border-color: var(--green);
     color: var(--bg);
+    font-size: 24px
+    
 
 }
 
@@ -137,10 +154,13 @@ margin-left: 28px;
 }
 .hero-text h1{
     text-align: center;
+    font-weight: 900;
 
 }
 .hero-button{
+    
     margin: 64px;
+    
 }
 .facts {
     display: flex;
@@ -161,15 +181,60 @@ margin-left: 28px;
     font-weight: 600;
    
 }
-
-.menu {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-    background: var(--page);
-    padding:24px;
+/* Opening status badge */
+#open-badge {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    color: white;
 }
 
+#open-badge.open {
+    background: green;
+}
+
+#open-badge.closed {
+    background: var(--accent);
+}
+
+/* Main menu section */
+.dishes {
+    background: var(--page);
+    padding: 24px;
+}
+
+/* Filter buttons */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.filter {
+    cursor: pointer;
+    padding: 10px 18px;
+    border: 1px solid var(--accent);
+    border-radius: 25px;
+    background: transparent;
+    color: var(--main);
+}
+
+.filter.active {
+    background: var(--accent);
+    color: white;
+}
+
+/* Two dishes side by side */
+.dish-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+/* Individual dish cards */
 .dish {
     display: flex;
     justify-content: space-between;
@@ -177,10 +242,12 @@ margin-left: 28px;
     gap: 16px;
     padding: 16px 20px;
     background: var(--gold);
-    color: var(--bg);
+    color: var(--main);
     border-left: 6px solid var(--surface);
     border-right: 6px solid var(--surface);
     border-radius: 12px;
+    box-sizing: border-box;
+    min-width: 0;
 }
 
 .dish .price {
@@ -194,9 +261,10 @@ margin-left: 28px;
     display: block;
     grid-template-columns: 1fr 1fr;
     gap: 40px;
-    background: var(--white);
+    background: var(--page);
     color: var(--text);
     padding: 28px;
+
 }
 
 /* Footer */
@@ -249,6 +317,7 @@ margin-left: 28px;
     }
     .buttons {
         justify-content: center;
+       
     }
     .hero-photo{
         width: 300px;
@@ -259,9 +328,11 @@ margin-left: 28px;
     }
 
     .btn-whatsapp {
-        
-        border-color:var(--green);
-        background: var(--green);
-        
-    }
+    display: block;
+    justify-content: center;
+    margin: 20px auto;
+    border-color: var(--green);
+    background: var(--green);
+    text-align: center;
+}
 }
