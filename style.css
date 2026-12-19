@@ -257,6 +257,81 @@ margin-left: 28px;
     white-space: nowrap;
 }
 
+/* Order Planner */
+
+.order-planner {
+    max-width: 450px;
+    margin: 40px auto;
+    padding: 25px;
+    background: var(--bg);
+    border: 1px solid var(--accent);
+    border-radius: 15px;
+    text-align: center;
+}
+
+.order-planner h2 {
+    color: var(--main);
+    margin-bottom: 10px;
+}
+
+.order-planner p {
+    color: var(--soft);
+    margin-bottom: 20px;
+}
+
+#order-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+#order-form label {
+    font-weight: 600;
+    color: var(--main);
+}
+
+#order-form select,
+#order-form input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--soft);
+    border-radius: 8px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.order-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+    padding: 15px;
+    background: var(--gold);
+    color: var(--main);
+    border-radius: 8px;
+    font-size: 18px;
+}
+
+.order-total strong {
+    color: var(--accent);
+}
+
+#order-form .btn-whatsapp {
+    padding: 13px;
+    border: 1px solid var(--green);
+    border-radius: 25px;
+    background: var(--green);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#order-form .btn-whatsapp:hover {
+    opacity: 0.9;
+}
+
 .visit {
     display: block;
     grid-template-columns: 1fr 1fr;

@@ -135,6 +135,94 @@ const dishes = [
         
     }
 ];
+
+// ORDER PLANNER
+
+const orderDish = document.querySelector("#order-dish");
+const orderQuantity = document.querySelector("#order-quantity");
+const orderTotal = document.querySelector("#order-total");
+const orderForm = document.querySelector("#order-form");
+
+// Ghana cedi price formatter
+const orderPriceFormat = new Intl.NumberFormat("en-GH", {
+    style: "currency",
+    currency: "GHS"
+});
+
+// Populate the dropdown using the existing dishes array
+for (const dish of dishes) {
+
+    const option = document.createElement("option");
+
+    option.value = dish.name;
+    option.textContent = `${dish.name} - ${orderPriceFormat.format(dish.price)}`;
+
+    orderDish.appendChild(option);
+}
+
+// Calculate the total
+function calculateOrderTotal() {
+
+    const selectedDish = dishes.find(
+        dish => dish.name === orderDish.value
+    );
+
+    const quantity = Number(orderQuantity.value);
+
+    if (!selectedDish || !Number.isInteger(quantity) || quantity < 1 || quantity > 100) {
+        orderTotal.textContent = "GH₵ 0.00";
+        return;
+    }
+
+    const total = selectedDish.price * quantity;
+
+    orderTotal.textContent = orderPriceFormat.format(total);
+}
+
+// Update total when dish or quantity changes
+orderDish.addEventListener("change", calculateOrderTotal);
+
+orderQuantity.addEventListener("input", calculateOrderTotal);
+
+// Send order to WhatsApp
+orderForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const selectedDish = dishes.find(
+        dish => dish.name === orderDish.value
+    );
+
+    const quantity = Number(orderQuantity.value);
+
+    if (!selectedDish || !Number.isInteger(quantity) || quantity < 1 || quantity > 100) {
+        alert("Please select a dish and enter a valid quantity.");
+        return;
+    }
+
+    const total = selectedDish.price * quantity;
+
+    const message = `
+Hello Auntie Esi's Kitchen!
+
+I would like to place an order:
+
+Dish: ${selectedDish.name}
+Quantity: ${quantity}
+Unit Price: ${orderPriceFormat.format(selectedDish.price)}
+Total: ${orderPriceFormat.format(total)}
+
+Thank you!
+    `;
+
+    // Replace with Auntie Esi's actual WhatsApp number
+    const whatsappNumber = "233541365464";
+
+    const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsappURL, "_blank");
+
+});
 // 1. Display dishes according to category
 
 function showDishes(category) {

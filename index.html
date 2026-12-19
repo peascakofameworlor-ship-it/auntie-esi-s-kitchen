@@ -70,8 +70,43 @@
 
 <!-- JavaScript displays all dish cards inside this container -->
 <div id="dish-list" class="dish-list"></div>
- <a href="https://wa.me/0541365464/?text=Hello, Auntie Esi. Please I want to order for; " class = "btn btn-whatsapp">Order on WhatsApp</a>
+ <a href="https://wa.me/?text=Hello, Auntie Esi. Please I want to order for; " class = "btn btn-whatsapp">Order on WhatsApp</a>
 
+ <!-- Order Planning Form -->
+<div class="order-planner">
+
+    <h2>Plan Your Order</h2>
+    <p>Choose your favourite meal and let's prepare it for you!</p>
+
+    <form id="order-form">
+
+        <label for="order-dish">Choose a dish:</label>
+        <select id="order-dish" required>
+            <option value="">-- Select a dish --</option>
+        </select>
+
+        <label for="order-quantity">Quantity:</label>
+        <input
+            type="number"
+            id="order-quantity"
+            min="1"
+            max="100"
+            value="1"
+            required
+        >
+
+        <div class="order-total">
+            <span>Total Amount:</span>
+            <strong id="order-total">GH₵ 0.00</strong>
+        </div>
+
+        <button type="submit" class="btn-whatsapp">
+            Order on WhatsApp
+        </button>
+
+    </form>
+
+</div>
 </section>
 
 
@@ -82,7 +117,7 @@
             <section id="facts" class="facts">
             <h2>Our story</h2>
             <p>
-                Auntie Esi sarted with one table of waakye near Kejetia in 2009. Today our chop seats 30 people, and we still cook every dish fresh each morning, the way her mother taught her in Cape Coast.    
+                Auntie Esi started with one table of waakye near Kejetia in 2009. Today our chop seats 30 people, and we still cook every dish fresh each morning, the way her mother taught her in Cape Coast.    
             </p>
             <ul class="fact">
                 <li>Facts:</li>
