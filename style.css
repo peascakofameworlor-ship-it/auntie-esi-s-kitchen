@@ -133,11 +133,10 @@ nav a {
 .hero {
     display: flex;
     justify-content: space-between;
-   
     gap: 40px;
-    
     background: var(--page);
     color: var(--text);
+
 }
 .eyebrow{
     color: var(--accent);
@@ -399,6 +398,7 @@ margin-left: 28px;
     }
 
     .menu{
+        
         grid-template-columns: 1fr;
     }
 
@@ -410,4 +410,63 @@ margin-left: 28px;
     background: var(--green);
     text-align: center;
 }
+/* ==========================================
+   MOBILE PHONE - DISH CARD CORRECTION
+   ========================================== */
+    /* Display one dish card per row */
+    #dish-list {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
+        width: 100%;
+    }
+
+    /* Individual dish card */
+    .dish {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+
+        padding: 15px;
+        gap: 8px;
+        overflow-wrap: anywhere;
+    }
+
+    /* Dish name and description */
+    .dish > div {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .dish h3 {
+        font-size: 1.1rem;
+        line-height: 1.4;
+        margin-bottom: 5px;
+        overflow-wrap: anywhere;
+    }
+
+    .dish p {
+        margin: 0;
+    }
+
+    /* Dish price */
+    .dish .price {
+        display: block;
+
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+
+        text-align: left;
+        font-size: 1rem;
+        font-weight: bold;
+
+        margin: 5px 0 0;
+        overflow-wrap: anywhere;
+    }
 }
